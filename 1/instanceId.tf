@@ -20,3 +20,9 @@ data "aws_ami" "amiId" {
     owners = ["099720109477"] // ID da Amazon
 
 }
+
+output "instance_id" {
+    
+    description = "ID da instância Ubuntu"
+    value = data.aws_ami.amiId.id // "data." referencia a fonte de dados | "aws_ami" é o tipo da fonte de dados | "amiId" é o nome da fonte de dados | ".id" é o atributo que queremos pegar da fonte de dados
+}
