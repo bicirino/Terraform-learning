@@ -1,4 +1,6 @@
-// Variables (Variáveis)
+// "variables.tf" serve para definir as variáveis que serão utilizadas no projeto. As variáveis permitem parametrizar a infraestrutura, tornando-a mais flexível e reutilizável.
+
+# Variável para informações do projeto
 variable "project_name" { 
     
     type = string  // tipo da variável 
