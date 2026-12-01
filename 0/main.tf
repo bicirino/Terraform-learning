@@ -27,7 +27,22 @@ locals {  // bloco "locals" é utilizado para definir variáveis locais que pode
     }
 }
 
-// 
+// "null_resource" é um recurso do provedor "null" que não cria nenhum recurso real na infraestrutura, mas pode ser utilizado para executar ações ou scripts durante o provisionamento. Ele é útil para criar dependências entre recursos ou para executar comandos específicos.
 resource "null_resource" "base_service" {
+    
+    // "count" é utilizado para criar múltiplas instâncias do recurso com base em uma condição. Se a variável "enable_metrics" for verdadeira, o número de instâncias será igual ao valor da variável "replicas". Caso contrário, não será criada nenhuma instância.
+    count = var.enable_metrics ? var.replicas : 0 
 
+    // depends_on é utilizado para criar uma dependência explícita entre recursos. Neste caso, o recurso "null_resource.base_service" depende de outro recurso chamado "null_resource.base_service". Isso garante que o recurso "base_service" seja criado antes do recurso atual.
+    depends_on = [null_resource.base_service] 
+
+    // "triggers" são utilizados para definir variáveis que, quando alteradas, forçam a recriação do recurso. 
+    triggers = { 
+
+        // "node_name" é uma variável de gatilho que armazena o nome do nó, composto pelo prefixo do projeto e pelo índice da instância atual. O operador "${}" é utilizado para interpolar variáveis dentro de strings.
+        node_name = "${local.prefix}-worker-${count.index}"
+
+        // "parent_id" é uma variável de gatilho que armazena o ID do recurso "null_resource"
+        parent_id = null_resource.base_service.id 
+    }
 }
