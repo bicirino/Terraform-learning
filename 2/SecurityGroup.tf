@@ -12,7 +12,7 @@ resource "aws_security_group" "allow_tls" {
     }
 }
 
-// === TRÁFEGO DE ENTRADA PARA IPV4 ===
+// === PERMITE TRÁFEGO VIA SSH PELO MEU IP ===
 resource "aws_vpc_security_group_ingress_rule" "sshFromMyIp" { 
 
     security_group_id = aws_security_group.My-SG.id // referencia o ID do security group criado acima
@@ -22,7 +22,7 @@ resource "aws_vpc_security_group_ingress_rule" "sshFromMyIp" {
     to_port = 22 
 }
 
-// === TRÁFEGO DE ENTRADA PARA IPV6 ===
+// === PERMITE TRÁFEGO VIA HTTP ===
 resource "aws_vpc_security_group_ingress_rule" "allow_http" { 
 
     security_group_id = aws_security_group.My-SG.id // referencia o ID do security group criado acima
@@ -32,7 +32,7 @@ resource "aws_vpc_security_group_ingress_rule" "allow_http" {
     to_port = 80
 }
 
-// == TRÁFEGO DE SAÍDA PARA IPV4===
+// === PERMITE TODO O TRÁFEGO DE SAÍDA PARA IPV4 ===
 resource "aws_vpc_security_group_egress_rule" "allow_all_Outbound_ipv4" { 
     
     security_group_id = aws_security_group.My-SG.id // referencia o ID do security group criado acima
@@ -40,7 +40,7 @@ resource "aws_vpc_security_group_egress_rule" "allow_all_Outbound_ipv4" {
     ip_protocol = "-1" // permite todo o tráfego de saída para qualquer protocolo
 }
 
-// === TRÁFEGO DE SAÍDA PARA IPV6 ===
+// === PERMITE TODO O TRÁFEGO DE SAÍDA PARA IPV6 ===
 resource "aws_vpc_security_group_egress_rule" "allow_all_Outbound_ipv6" { 
 
     security_group_id = aws_security_group.My-SG.id // referencia o ID do security group criado acima
