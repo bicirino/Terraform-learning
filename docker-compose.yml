@@ -1,0 +1,14 @@
+# Pipeline que sobe o localstack - que simulará recursos AWS para aprendizado local
+services: 
+
+  localstack: 
+    image: localstack/localstack
+    
+    ports: 
+      - "127.0.0.1:4566:4566"
+    
+    environment:
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:?Configure LOCALSTACK_AUTH_TOKEN in .env}
+      SERVICES: ec2 
+      DEFAULT_REGION: us-east-1
+      EC2_VM_MANAGER: mock 
