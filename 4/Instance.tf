@@ -9,4 +9,29 @@ resource "aws_instance" "web" {
     Name    = "Terraform-Instance"
     Project = "Terraform"
   }
+
+  // Envia o script para a instância 
+  provisioner "file" {
+    source      = "web.sh"
+    destination = "/tmp/web.sh"
+
+  }
+
+  // Define os parâmetros de ligação que o Terraform utiliza para aceder à máquina remota e executar o provisioner
+  connection {
+    type        = "ssh"
+    user        = var.user
+    private_key = file("keypair")
+    host        = self.public_ip
+  }
+
+  // Executa script web.sh de maneira remota na instância
+  provisioner "remote-exec" {
+
+    inline = [
+      "chmod +x /tmp/web.sh",
+      "sudo /tmp/web.sh"
+    ]
+
+  }
 }
