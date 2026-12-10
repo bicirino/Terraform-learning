@@ -4,11 +4,17 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 3.0"
+    }
   }
 }
 
+provider "docker" {}
+
 provider "aws" {
-  region                      = "us-east-1"
+  region                      = var.region
   access_key                  = "test"
   secret_key                  = "test"
   skip_credentials_validation = true

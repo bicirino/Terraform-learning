@@ -9,14 +9,12 @@ variable "zone" {
   default = "us-east-1a"
 }
 
-variable "ami_id" {
-  description = "AMI disponibilizada pelo LocalStack"
-  type        = string
-  default     = "ami-024f768332f0"
-}
-
-variable "web_port" {
-  description = "Porta local usada para acessar o site no container"
-  type        = number
-  default     = 8080
+variable amiID { 
+  type = map 
+    default = { 
+      "us-east-1" = "ami-0c55b159cbfafe1f0"
+      "us-east-2" = "ami-0b59bfac6be064b78"
+      "us-west-1" = "ami-0bdb828fd58c52235"
+      "us-west-2" = "ami-0915e09cc7ceee3ab"
+    }
 }
